@@ -1,0 +1,312 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #233044;
+  background: #f3f6fb;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f3f6fb;
+}
+
+.container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+.site-header {
+  padding: 2.5rem 0;
+  color: #fff;
+  background: linear-gradient(120deg, #2457c5, #527ee5);
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  letter-spacing: -0.035em;
+}
+
+.site-header p {
+  margin: 0;
+  color: #e4ecff;
+  line-height: 1.6;
+}
+
+main.container {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+
+.panel {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(34 54 86 / 5%);
+}
+
+.panel h2 {
+  margin: 0 0 1.25rem;
+  color: #1d2c43;
+  font-size: 1.25rem;
+}
+
+#attendanceForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-group > label,
+.form-group legend {
+  color: #3b4b62;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input:not([type="radio"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cbd5e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #233044;
+  font: inherit;
+}
+
+.form-group input:not([type="radio"]):focus {
+  border-color: #3c6edb;
+  outline: 3px solid rgb(60 110 219 / 16%);
+}
+
+fieldset.form-group {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+fieldset.form-group legend {
+  margin-bottom: 0.15rem;
+}
+
+fieldset.form-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #cbd5e3;
+  border-radius: 8px;
+  color: #3b4b62;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#statusPresent {
+  accent-color: #16834a;
+}
+
+#statusAbsent {
+  accent-color: #c43e49;
+}
+
+fieldset.form-group label:has(#statusPresent:checked) {
+  border-color: #8bc9a6;
+  background: #effaf3;
+  color: #12683a;
+}
+
+fieldset.form-group label:has(#statusAbsent:checked) {
+  border-color: #e6a3a8;
+  background: #fff2f2;
+  color: #a52c37;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2f62ce;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+button:hover {
+  background: #244fae;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible,
+fieldset.form-group label:focus-within {
+  outline: 3px solid rgb(60 110 219 / 28%);
+  outline-offset: 2px;
+}
+
+#addAttendanceButton {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-width: 150px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e1e7f0;
+  border-radius: 9px;
+}
+
+#attendanceTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+#attendanceTable th,
+#attendanceTable td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e8edf4;
+  white-space: nowrap;
+}
+
+#attendanceTable th {
+  background: #f5f7fb;
+  color: #46566d;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#attendanceTable td {
+  color: #3b4b62;
+}
+
+#attendanceTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#emptyRecordsRow td {
+  padding-block: 1.25rem;
+  color: #738096;
+  text-align: center;
+}
+
+#summary-heading {
+  margin-bottom: 0.75rem;
+}
+
+.panel > p {
+  margin: 0 0 1rem;
+  color: #526178;
+}
+
+#attendancePercentage {
+  color: #2457c5;
+  font-size: 1.15rem;
+}
+
+#generateReportButton {
+  background: #e9efff;
+  color: #244fae;
+}
+
+#generateReportButton:hover {
+  background: #dce6ff;
+}
+
+.report {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #dce5f5;
+  border-left: 4px solid #527ee5;
+  border-radius: 8px;
+  background: #f7f9fe;
+  color: #3b4b62;
+  line-height: 1.6;
+}
+
+.report p {
+  margin: 0;
+}
+
+.site-footer {
+  padding: 1.25rem 0;
+  border-top: 1px solid #e1e7f0;
+  color: #738096;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 1.25rem, 1100px);
+  }
+
+  .site-header {
+    padding-block: 1.75rem;
+  }
+
+  main.container {
+    gap: 1rem;
+    padding-block: 1rem;
+  }
+
+  #attendanceForm {
+    grid-template-columns: 1fr;
+  }
+
+  fieldset.form-group,
+  #addAttendanceButton {
+    grid-column: 1;
+  }
+
+  #addAttendanceButton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

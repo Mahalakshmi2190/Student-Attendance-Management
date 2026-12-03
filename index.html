@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add students, record attendance, and review attendance reports.">
+  <title>Student Attendance Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Student Attendance Management</h1>
+      <p>Manage student details and keep track of attendance records.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="attendance-form-heading">
+      <h2 id="attendance-form-heading">Add Attendance</h2>
+      <form id="attendanceForm">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input
+            type="text"
+            id="studentName"
+            name="studentName"
+            autocomplete="name"
+            placeholder="Enter student name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerNumber">Register Number</label>
+          <input
+            type="text"
+            id="registerNumber"
+            name="registerNumber"
+            placeholder="Enter register number"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="attendanceDate">Date</label>
+          <input type="date" id="attendanceDate" name="attendanceDate" required>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Attendance Status</legend>
+          <label for="statusPresent">
+            <input type="radio" id="statusPresent" name="attendanceStatus" value="Present" required>
+            Present
+          </label>
+          <label for="statusAbsent">
+            <input type="radio" id="statusAbsent" name="attendanceStatus" value="Absent">
+            Absent
+          </label>
+        </fieldset>
+
+        <button type="submit" id="addAttendanceButton">Add Record</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="records-heading">
+      <h2 id="records-heading">Attendance Records</h2>
+      <div class="table-wrapper">
+        <table id="attendanceTable">
+          <caption class="visually-hidden">Student attendance records</caption>
+          <thead>
+            <tr>
+              <th scope="col">Student Name</th>
+              <th scope="col">Register Number</th>
+              <th scope="col">Date</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <tr id="emptyRecordsRow">
+              <td colspan="4">No attendance records yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Attendance Summary</h2>
+      <p>
+        Overall attendance:
+        <strong id="attendancePercentage" aria-live="polite">0%</strong>
+      </p>
+      <button type="button" id="generateReportButton">Generate Report</button>
+      <div id="attendanceReport" class="report" aria-live="polite">
+        <p>Your attendance report will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Student Attendance Management System</p>
+    </div>
+  </footer>
+</body>
+</html>
